@@ -1,6 +1,7 @@
 'use client';
 
 import "./globals.css";
+import Link from "next/link";
 import { ReactNode } from "react";
 import { Space_Grotesk } from 'next/font/google';
 
@@ -13,43 +14,48 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={spaceGrotesk.className}>
       <body className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
-        <header className="fixed top-0 left-0 right-0 z-50 p-4 bg-slate-900/80 backdrop-blur-sm border-b border-blue-500/30">
-          <nav className="container mx-auto flex justify-between items-center">
-            <div className="bg-blue-900/60 rounded-md px-6 py-2 shadow-md border border-blue-500/30">
-              <h1 className="text-white text-2xl font-bold">SRI</h1>
+        <header className="print:hidden fixed top-0 left-0 right-0 z-50 px-3 py-2 sm:p-4 bg-slate-900/80 backdrop-blur-sm border-b border-blue-500/30">
+          <nav className="container mx-auto flex justify-between items-center gap-3">
+            <div className="bg-blue-900/60 rounded-md px-3 sm:px-6 py-2 shadow-md border border-blue-500/30">
+              <Link href="/" className="text-white text-xl sm:text-2xl font-bold">SRI</Link>
             </div>
-            <div className="bg-blue-900/60 rounded-md px-6 py-2 shadow-md border border-blue-500/30">
-              <ul className="flex space-x-6 sm:space-x-8 items-center flex-wrap">
+            <div className="bg-blue-900/60 rounded-md px-3 sm:px-6 py-2 shadow-md border border-blue-500/30">
+              <ul className="grid grid-cols-3 text-center gap-x-3 gap-y-1 text-xs sm:flex sm:gap-x-5 sm:text-base lg:gap-x-8 sm:items-center">
                 <li>
-                  <a href="#hero" className="text-white hover:text-blue-400 transition duration-300">
+                  <Link href="/#hero" className="text-white hover:text-blue-400 transition duration-300">
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#education" className="text-white hover:text-blue-400 transition duration-300">
+                  <Link href="/#education" className="text-white hover:text-blue-400 transition duration-300">
                     Education
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#experience" className="text-white hover:text-blue-400 transition duration-300">
+                  <Link href="/#experience" className="text-white hover:text-blue-400 transition duration-300">
                     Experience
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#projects" className="text-white hover:text-blue-400 transition duration-300">
+                  <Link href="/#projects" className="text-white hover:text-blue-400 transition duration-300">
                     Projects
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#contact" className="text-white hover:text-blue-400 transition duration-300">
+                  <Link href="/blog/" className="text-white hover:text-blue-400 transition duration-300">
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#contact" className="text-white hover:text-blue-400 transition duration-300">
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
           </nav>
         </header>
-        <main>{children}</main>
+        <div className="min-h-screen p-5 bg-[var(--background)]">{children}</div>
       </body>
     </html>
   );
