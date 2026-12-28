@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { countPage, countAction } from './src/app/metrics.ts';
+const map = new Map(), sent = [];
+const element = class {closest(s) { return s === 'a' ? this.link : this.button; }};
+Object.assign(globalThis,{Element:element,location:{hostname:'rngkrshn.github.io',search:'?secret=ignore-me'},document:{referrer:'https://github.com/user?hidden=1'},fetch:async(url,opts)=>{assert.equal(opts.credentials,'omit');assert.equal(opts.referrerPolicy,'no-referrer');sent.push(opts.body)}});
+Object.defineProperty(globalThis,'localStorage',{value:{getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)}});
+countPage('/My-website/');countPage('/');countPage('/blog');countPage('/blog/');
+const target=new element();target.link={hostname:'ajosr.org'};
+countAction({isTrusted:true,target});countPage('/blog/tether/');
+target.button={closest:()=>true};countAction({isTrusted:true,target});countAction({isTrusted:true,target});
+countPage('/blog');countPage('/blog/tether/');
+assert.deepEqual(sent,['v1:cv:2:2:github','v1:blog:2:0:internal','v1:paper:2:0:internal','v1:mako:2:0:internal','v1:demo:2:0:internal','v1:blog:0:0:internal','v1:mako:0:0:internal']);
+map.set('sk-portfolio.exclude','1');countPage('/blog');map.clear();navigator.globalPrivacyControl=true;countPage('/');navigator.globalPrivacyControl=false;
+assert.equal(sent.length,7);
+map.set('sk-portfolio.visited.mako','2020-01-01');countPage('/blog/tether');assert.equal(sent.at(-1),'v1:mako:1:2:internal');
+map.clear();location.search='?traffic=test';countPage('/blog');countPage('/blog/tether');assert.equal(sent.at(-1),'test:mako:0:0:internal');assert.equal(map.size,0);
+console.log('Passed SPA, counts, privacy, tests and event deduplication');
