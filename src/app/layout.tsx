@@ -1,3 +1,4 @@
+import Traffic from './Traffic';
 import type { Metadata } from 'next';
 import Navigation from './Navigation';
 import './globals.css';
@@ -13,6 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body id="top">
         <Navigation />
         {children}
+        <Traffic />
       </body>
     </html>
   );
