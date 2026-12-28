@@ -33,16 +33,12 @@ export default function Tether() {
   return (
     <main className={s.sheet}>
       <div className={s.frame}>
-        <div className={s.topline}>
-          <Link href="/blog/">← Blog</Link>
-          <span>Robotics &nbsp; / &nbsp; Research proposal</span>
-        </div>
         <article>
           <div className={s.mast}>
             <div>
               <h1 className={s.title}>Tether: Who gets to stop the robot?</h1>
               <p className={s.deck}>A proposed test of human control over an AI-directed quadruped.</p>
-              <p className={s.byline}>Srirangan Krishnaswamy &nbsp; · &nbsp; <time dateTime="2026-12-27">27 December 2026</time></p>
+              <p className={s.byline}>Research proposal &nbsp; · &nbsp; <time dateTime="2026-12-27">27 December 2026</time></p>
             </div>
             <figure>
               <Mako />
@@ -61,14 +57,14 @@ export default function Tether() {
               </section>
 
               <section id="question">
-                <h2>01 &nbsp; Research question</h2>
+                <h2>Research question</h2>
                 <p>Consider the front foot in Figure 1. If I press stop while that foot is in the air, should Mako put it down? My first instinct was to cut the connection to the AI. That leaves the controller with a problem. Finishing the step might move Mako farther than I intended. Cutting power could leave it without support.</p>
                 <p>A review of quadruped security by Sabouri highlights why the timing matters. A disturbance can have different consequences depending on which feet are supporting the robot.<Cite n={1} /> I want to test two events separately. One is when Mako stops accepting the AI’s instructions. The other is when its body stops moving.</p>
                 <blockquote>After a person withdraws permission, how quickly can Mako reject further AI commands, and how far does it travel before it reaches a stable stance?</blockquote>
               </section>
 
               <section id="literature">
-                <h2>02 &nbsp; Literature review</h2>
+                <h2>Literature review</h2>
                 <h3>What does a working connection prove?</h3>
                 <p>Boston Dynamics documents a way to require periodic check-ins from designated clients on Spot. A missed deadline can trigger a configured response, including a controlled stop followed by motor shutdown.<Cite n={2} /><Cite n={3} /> This gives me a useful starting point for a lost connection. In the case I care about most, the AI could still send every message on time. I would need a separate signal from the operator to tell whether those requests still have permission.</p>
                 <h3>Where should the decision happen?</h3>
@@ -83,7 +79,7 @@ export default function Tether() {
               </section>
 
               <section id="design">
-                <h2>03 &nbsp; Proposed design</h2>
+                <h2>Proposed design</h2>
                 <p>Tether would sit between the remote planner and Mako’s motor controller. The planner could request a step. A separate operator device would issue short-lived permission for a particular robot, session and range of motion. The planner would have no means of renewing that permission on its own.</p>
                 <p>I would use an authenticated, encrypted channel and check each request on the robot. Even a message from the right sender could be late, repeated or outside the motion the operator approved. The controller would reject those requests and record the reason.</p>
                 <Experiment />
@@ -91,7 +87,7 @@ export default function Tether() {
               </section>
 
               <section id="method">
-                <h2>04 &nbsp; Experimental plan</h2>
+                <h2>Experimental plan</h2>
                 <p>I would start in simulation with the same requested gait and speed for every comparison. The baseline would check only for recent messages from the planner. Tether would also check the operator’s permission. In each condition, I would trigger the event with all feet planted, just after a front foot lifts and just before it lands.</p>
                 <table>
                   <caption>Table 1 &nbsp; / &nbsp; Proposed trials and failure criteria</caption>
@@ -108,13 +104,13 @@ export default function Tether() {
               </section>
 
               <section id="limits">
-                <h2>05 &nbsp; Limitations</h2>
+                <h2>Limitations</h2>
                 <p>The interactive figure shows the decisions I want Tether to make. It cannot tell me whether a real robot can stop safely. A short permission window could cause frequent interruptions on a slow connection. A long one would give the robot more time to move after contact is lost.</p>
                 <p>This design assumes the operator device and local controller remain trustworthy. It would not guarantee safety if either were compromised. Before any powered trials, I would need to validate the stopping routine on a supported test rig and provide an independent physical emergency stop.</p>
               </section>
 
               <section id="conclusion">
-                <h2>06 &nbsp; Conclusion</h2>
+                <h2>Conclusion</h2>
                 <p>My first test would leave the AI online and ask it to keep walking. Then I would revoke its permission. I want to know which instruction Mako refuses first, where its raised foot lands and how much farther its body moves. Those three observations would tell me what pressing stop actually means.</p>
               </section>
 
