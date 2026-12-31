@@ -62,3 +62,7 @@
   .contents, .footer, .controls { display: none; }
   .columns { display: block; }
 }
+.copy ol:not(.sources) { padding-left: 1.4em; }
+.copy ol:not(.sources) li { margin: .65em 0; }
+.copy blockquote { margin: 1.4em 0; border-left: 3px solid var(--link); padding-left: 1em; color: var(--link); }
+.demo .response { min-height: 4.7em; }

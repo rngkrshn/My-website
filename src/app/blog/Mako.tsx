@@ -1,31 +1,35 @@
-/** Side elevation for the article. A schematic, not a mechanical drawing. */
+/** Plan view. The dashed path is a question, not a recorded trajectory. */
 export default function Mako() {
   return (
-    <svg viewBox="0 0 372 244" role="img" aria-label="Side view of Mako with its front foot raised" fill="none">
-      <g stroke="currentColor" opacity=".17" strokeWidth=".7">
-        {Array.from({length:17},(_,i)=><path key={i} d={'M'+(26+20*i)+' 14v211'} />)}
-        {Array.from({length:11},(_,i)=><path key={i} d={'M12 '+(24+20*i)+'h348'} />)}
+    <svg viewBox="0 0 312 240" role="img" aria-labelledby="rover-title rover-desc" fill="none">
+      <title id="rover-title">Mako Rover entering a left turn</title>
+      <desc id="rover-desc">The two front wheels turn left. The rear wheels stay straight. A dashed arc marks the path whose length I want to measure after revocation.</desc>
+      <defs>
+        <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <path d="M16 0H0V16" stroke="#dce5eb" strokeWidth=".8" />
+        </pattern>
+      </defs>
+      <rect width="312" height="240" rx="5" fill="#f6f9fb"/>
+      <rect width="312" height="240" rx="5" fill="url(#grid)"/>
+      <g stroke="#204f81" strokeWidth="2" strokeLinejoin="round">
+        <path d="M120 116H220M120 197H220"/>
+        <path d="M145 91H195L203 109V201L190 219H150L137 201V109Z" fill="#dae8f0"/>
+        <path d="M145 155H195M152 102H188M152 108H188M152 114H188M152 196H188M152 202H188" opacity=".55"/>
+        {[[120,116,-32],[220,116,-22],[120,197,0],[220,197,0]].map(([x,y,angle])=>(
+          <g key={x+'-'+y} transform={'translate('+x+' '+y+') rotate('+angle+')'}>
+            <rect x="-9" y="-19" width="18" height="38" rx="4" fill="#20384b" stroke="#20384b"/>
+            {[-12,-6,0,6,12].map(d=><path key={d} d={'M-7 '+d+'h14'} stroke="#6991a8" strokeWidth="1.4"/>)}
+          </g>
+        ))}
       </g>
-      <path d="M12 224H360" stroke="currentColor" strokeWidth="1.4" />
-      <g strokeLinejoin="round" strokeLinecap="round">
-        <path d="M98 69L143 143L121 217M261 69L222 148L257 217" stroke="#8499bc" strokeWidth="15"/>
-        <path d="M110 219h22m114 0h22" stroke="#576989" strokeWidth="9"/>
-        <path d="M61 43L76 30H281L301 47V81L286 89H77L61 77Z" fill="#122954" stroke="#0c1e40" strokeWidth="2"/>
-        <path d="M83 34H273M145 79H225" stroke="#87a9de" strokeWidth="2"/>
-        <path d="M297 51h12v21h-12" fill="#316de7"/><circle cx="305" cy="62" r="3" fill="#a9edff"/>
-        <path d="M89 68L107 145L60 215M270 68L251 148L313 192" stroke="#0f3065" strokeWidth="23"/>
-        <path d="M89 68L107 145L60 215M270 68L251 148L313 192" stroke="#376ac1" strokeWidth="16"/>
-        <path d="M91 84L102 129M267 84L256 131M98 159L70 201M266 158L301 184" stroke="#b9d9ff" strokeWidth="3"/>
-        <path d="M49 218h21M304 190l19 5" stroke="#102951" strokeWidth="11"/>
+      <path d="M170 155C170 77 126 33 51 33" stroke="#a74321" strokeWidth="2.6" strokeDasharray="5 5"/>
+      <circle cx="170" cy="155" r="5.5" fill="#a74321" stroke="white" strokeWidth="2"/>
+      <path d="M47 27l12 12m0-12L47 39M178 155h77" stroke="#a74321" strokeWidth="1.5"/>
+      <g fontFamily="system-ui, sans-serif" fontSize="13" fontWeight="600" fill="#903817">
+        <text x="17" y="58">Rest?</text><text x="245" y="148">Revoke</text>
       </g>
-      {[[89,68],[270,68],[107,145],[251,148]].map(([x,y])=>
-        <g key={x} transform={'translate('+x+' '+y+')'}>
-          <circle r="16" fill="#f8fbff" stroke="#173b73" strokeWidth="3"/>
-          <circle r="9" fill="#1f4d9b"/><circle r="3" fill="white"/>
-        </g>)}
-      <text x="180" y="63" fontFamily="monospace" fontSize="15" fill="#fff" textAnchor="middle" letterSpacing="4">MAKO</text>
-      <path d="M314 204V223" stroke="#ba5117" strokeDasharray="3 3" strokeWidth="2"/>
-      <circle cx="314" cy="224" r="3" fill="#ba5117"/>
+      <path d="M266 95V54m-6 7 6-7 6 7" stroke="#204f81" strokeWidth="1.8"/>
+      <text x="266" y="44" textAnchor="middle" fontFamily="system-ui, sans-serif" fontSize="13" fill="#204f81">Front</text>
     </svg>
   );
 }

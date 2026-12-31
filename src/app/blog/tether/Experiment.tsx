@@ -1,32 +1,36 @@
 'use client';
 
 import { useReducer } from 'react';
-import { transition, explanation } from './model';
+import { transition, initial, describe } from './model';
 import s from '../paper.module.css';
 
 export default function Experiment() {
-  const [state, act] = useReducer(transition, 'permitted');
-  const online = state !== 'offline';
-  const allowed = state === 'permitted';
+  const [state, act] = useReducer(transition, initial);
+  const {phase, session, replay} = state;
+  const offline = phase === 'expired';
+  const allowed = phase === 'active' || phase === 'ready';
   return (
     <figure className={s.demo} aria-labelledby="figure-title">
-      <figcaption id="figure-title"><b>Figure 2</b> &nbsp; / &nbsp; A request to take one more step</figcaption>
-      <p>Try withdrawing permission while the link stays up. Then disconnect and reconnect without authorizing a new session.</p>
+      <figcaption id="figure-title"><b>Figure 2</b> &nbsp; / &nbsp; Can an old turn command come back?</figcaption>
+      <p>Revoke permission during the turn. Leave the planner online. Grant a new session, then try replaying the old turn before sending a fresh command.</p>
       <div aria-live="polite" aria-atomic="true">
         <dl className={s.trace}>
-          <div><dt>AI request</dt><dd>Step forward</dd></div>
-          <div><dt>Connection</dt><dd>{online ? 'Online' : 'Lost'}</dd></div>
-          <div><dt>Permission</dt><dd>{allowed ? 'Granted' : state === 'revoked' ? 'Revoked' : state === 'locked' ? 'Locked' : 'Expired'}</dd></div>
-          <div><dt>New step</dt><dd className={allowed ? s.yes : s.no}>{allowed ? 'Admitted' : online ? 'Rejected' : 'Blocked'}</dd></div>
+          <div><dt>Operator link</dt><dd>{offline ? 'Lost' : 'Online'}</dd></div>
+          <div><dt>Session</dt><dd>{session}</dd></div>
+          <div><dt>Permission</dt><dd>{allowed ? 'Granted' : phase === 'revoked' ? 'Revoked' : offline ? 'Expired' : 'Locked'}</dd></div>
+          <div><dt>Drive request</dt><dd className={phase === 'active' ? s.yes : s.no}>{phase === 'active' ? state.request : replay ? 'Rejected' : allowed ? 'Waiting' : 'Blocked'}</dd></div>
         </dl>
-        <p className={s.response}>{explanation[state]}</p>
+        <p className={s.response}>{describe(state)}</p>
       </div>
       <div className={s.controls}>
         <button disabled={!allowed} onClick={()=>act('revoke')}>Revoke permission</button>
-        <button onClick={()=>act(online ? 'drop' : 'restore')}>{online ? 'Disconnect' : 'Reconnect'}</button>
-        <button disabled={!online || allowed} onClick={()=>act('authorize')}>Authorize again</button>
+        <button onClick={()=>act(offline ? 'restore' : 'expire')}>{offline ? 'Reconnect' : 'Lose link and expire'}</button>
+        <button disabled={offline || allowed} onClick={()=>act('authorize')}>Grant new session</button>
+        <button disabled={phase !== 'ready' || replay} onClick={()=>act('replay')}>Replay old turn</button>
+        <button disabled={phase !== 'ready'} onClick={()=>act('send')}>Send fresh command</button>
+        <button onClick={()=>act('reset')}>Reset demo</button>
       </div>
-      <small>Illustrative state model. Each click represents an event. No live AI, robot, security checks or measured timings.</small>
+      <small>The planner stays online. Granting a session assumes rest has been confirmed. This demo models decisions only, with no physical rover, clock or measured results.</small>
     </figure>
   );
 }
